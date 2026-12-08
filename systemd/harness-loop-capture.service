@@ -1,0 +1,19 @@
+[Unit]
+Description=harness-loop nightly capture (read only; appends to the issue ledger)
+Documentation=https://github.com/tonywonguf/harness-loop
+
+[Service]
+Type=oneshot
+Nice=15
+IOSchedulingClass=idle
+CPUWeight=20
+MemoryMax=1G
+MemorySwapMax=0
+TimeoutStartSec=30min
+# murmel is in ~/.cargo/bin; user services get only /usr/local/bin:/usr/bin
+Environment=PATH=%h/.cargo/bin:%h/.local/bin:/usr/local/bin:/usr/bin
+ExecStart=%h/.local/bin/harness-loop capture --since-last --days 7
+ExecStartPost=%h/.local/bin/harness-loop fastlane --open-tasks --max-tasks 3
+# Feed the capture counts of the shipped candidate's class into its watch
+# (prints 'free' and exits 0 when no candidate is in shadow or watch).
+ExecStartPost=%h/.local/bin/harness-loop ship observe --from-capture

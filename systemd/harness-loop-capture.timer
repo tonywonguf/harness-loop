@@ -1,0 +1,10 @@
+[Unit]
+Description=Run harness-loop capture each night
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+RandomizedDelaySec=15min
+Persistent=true
+
+[Install]
+WantedBy=default.target
