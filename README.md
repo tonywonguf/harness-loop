@@ -306,3 +306,9 @@ systemctl --user disable --now harness-loop-capture.timer && rm -f ~/.config/sys
 `cargo test`: component tests in each module, end-to-end tests that run the binary
 on fixture data (`tests/e2e.rs`, `tests/e2e_gate.rs`, `tests/e2e_propose.rs`, `tests/e2e_ship.rs`, `tests/e2e_meta.rs`), and code checks of the airtight rules
 (`tests/airtight.rs`). Mutation runs use cargo-mutants on the laptop.
+
+## Credits
+
+The reflective step that proposes a candidate follows the idea of GEPA
+([gepa-ai/gepa](https://github.com/gepa-ai/gepa), MIT;
+[arXiv:2507.19457](https://arxiv.org/abs/2507.19457)). The code here is our own. No GEPA code is copied.
